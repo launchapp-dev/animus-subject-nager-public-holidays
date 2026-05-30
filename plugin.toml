@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-nager-public-holidays"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Nager.Date public holidays subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-nager-public-holidays"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "nager.public_holiday/list",
+  "nager.public_holiday/get",
+  "nager.public_holiday/schema",
+  "health/check",
+]
+subject_kinds = ["nager.public_holiday"]
+
+[[env]]
+key = "NAGER_PUBLIC_HOLIDAYS_API_URL"
+description = "Optional Nager.Date API base URL. Defaults to https://date.nager.at/api/v3."
+required = false
+
+[[env]]
+key = "NAGER_PUBLIC_HOLIDAYS_COUNTRY_CODE"
+description = "Optional ISO 3166-1 alpha-2 country code. Defaults to US."
+required = false
+
+[[env]]
+key = "NAGER_PUBLIC_HOLIDAYS_COUNTRY_NAME"
+description = "Optional display name for the configured country. Defaults to United States."
+required = false
+
+[[env]]
+key = "NAGER_PUBLIC_HOLIDAYS_YEAR"
+description = "Optional calendar year. Defaults to the current UTC year."
+required = false
+
+[[env]]
+key = "NAGER_PUBLIC_HOLIDAYS_TYPE"
+description = "Optional holiday type filter, for example Public or Bank."
+required = false
+
+[[env]]
+key = "NAGER_PUBLIC_HOLIDAYS_LOCAL_QUERY"
+description = "Optional local text query applied to holidays after fetch."
+required = false
+
+[[env]]
+key = "NAGER_PUBLIC_HOLIDAYS_LIMIT"
+description = "Optional maximum holiday count from 1 to 100. Defaults to 50."
+required = false
